@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ski World — ski tracks</title>
+    <style>
+      :root {
+        --ink: #f2f6ff;
+        --dim: rgba(242, 246, 255, 0.62);
+        --panel: rgba(10, 16, 30, 0.55);
+        --edge: rgba(255, 255, 255, 0.14);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; overflow: hidden; background: #060a16; }
+      body { font-family: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+      canvas { display: block; width: 100%; height: 100%; }
+      #hud { position: fixed; inset: 0; pointer-events: none; }
+
+      .brand { position: absolute; top: 20px; left: 22px; }
+      .brand strong { font-size: 17px; letter-spacing: 0.22em; font-weight: 700; }
+      .brand span { display: block; margin-top: 3px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+
+      .help {
+        position: absolute; top: 22px; right: 22px; text-align: right;
+        font-size: 11.5px; line-height: 1.7; color: var(--dim);
+      }
+      .help kbd { font-family: inherit; background: rgba(255,255,255,0.1); border: 1px solid var(--edge); border-radius: 4px; padding: 0 5px; color: var(--ink); }
+
+      .legend {
+        position: absolute; bottom: 24px; left: 22px; padding: 13px 16px 11px;
+        background: var(--panel); border: 1px solid var(--edge); border-radius: 14px;
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: 12.5px;
+      }
+      .legend .row { display: flex; align-items: center; gap: 9px; padding: 3px 0; white-space: nowrap; }
+      .legend i { width: 26px; height: 4px; border-radius: 2px; display: inline-block; }
+      .legend .c { color: var(--dim); }
+
+      .stats {
+        position: absolute; bottom: 24px; right: 22px; padding: 14px 18px 12px;
+        background: var(--panel); border: 1px solid var(--edge); border-radius: 14px;
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        font-size: 13px; text-align: right; min-width: 230px;
+      }
+      .stats .row { display: flex; justify-content: space-between; gap: 18px; padding: 3px 0; }
+      .stats .row span { color: var(--dim); }
+      .stats .row b { font-weight: 600; }
+      .stats .row b small { font-weight: 400; color: var(--dim); }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="hud">
+      <div class="brand">
+        <strong>SKI WORLD</strong>
+        <span>Persistent ski tracks</span>
+      </div>
+      <div class="help">
+        <kbd>A</kbd><kbd>D</kbd> lean · <kbd>W</kbd><kbd>S</kbd> tuck / brake<br />
+        <kbd>C</kbd> camera · <kbd>R</kbd> restart · <kbd>Space</kbd> ollie<br />
+        carve on the pistes · plow off-piste
+      </div>
+      <div class="legend">
+        <div class="row"><i style="background:#c3d2e0"></i> carved arcs &nbsp;<span class="c">edges set</span></div>
+        <div class="row"><i style="background:#9fb1c3;height:6px"></i> skid marks &nbsp;<span class="c">flat skis, brakes</span></div>
+        <div class="row"><i style="background:#b9c8d6;height:8px"></i> powder trough &nbsp;<span class="c">deep snow</span></div>
+      </div>
+      <div class="stats">
+        <div class="row"><span>Speed</span><b id="speed">0 <small>km/h</small></b></div>
+        <div class="row"><span>Snow here</span><b id="snow">—</b></div>
+        <div class="row"><span>Depth</span><b id="depth">— <small>m</small></b></div>
+        <div class="row"><span>Tracks on snow</span><b id="marks">0</b></div>
+      </div>
+    </div>
+    <script type="module" src="./ski-tracks-demo.js"></script>
+  </body>
+</html>

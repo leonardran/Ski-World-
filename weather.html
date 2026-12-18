@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski World — Alpine Weather</title>
+<link rel="stylesheet" href="./src/weather/style.css">
+</head>
+<body>
+<!-- The weather stage: the canvas the mountain renders into, and the HUD layer
+     that reads it. -->
+<div id="stage"></div>
+<div id="hud"></div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js"
+  }
+}
+</script>
+<script type="module" src="./src/weather/app.js"></script>
+</body>
+</html>

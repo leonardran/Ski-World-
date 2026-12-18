@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ski World — day–night cycle</title>
+    <style>
+      :root {
+        --ink: #f2f6ff;
+        --dim: rgba(242, 246, 255, 0.62);
+        --panel: rgba(10, 16, 30, 0.55);
+        --edge: rgba(255, 255, 255, 0.14);
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { height: 100%; overflow: hidden; background: #060a16; }
+      body { font-family: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+      canvas { display: block; width: 100%; height: 100%; }
+      #hud { position: fixed; inset: 0; pointer-events: none; }
+
+      .brand { position: absolute; top: 20px; left: 22px; }
+      .brand strong { font-size: 17px; letter-spacing: 0.22em; font-weight: 700; }
+      .brand span { display: block; margin-top: 3px; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+
+      .clock {
+        position: absolute; bottom: 24px; left: 22px; padding: 16px 20px 14px;
+        background: var(--panel); border: 1px solid var(--edge); border-radius: 14px;
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); min-width: 240px;
+      }
+      .clock .time { font-size: 40px; font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+      .clock .phase { margin-top: 6px; font-size: 12.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #ffd9a0; }
+      .clock .phase.night { color: #9fb4e8; }
+      .clock .phase.day { color: #bfe0ff; }
+      .clock .sun { margin-top: 10px; font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+      .clock .sun b { color: var(--ink); font-weight: 600; }
+
+      .stats {
+        position: absolute; bottom: 24px; right: 22px; padding: 14px 18px 12px;
+        background: var(--panel); border: 1px solid var(--edge); border-radius: 14px;
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        font-size: 13px; text-align: right; min-width: 220px;
+      }
+      .stats .row { display: flex; justify-content: space-between; gap: 18px; padding: 3px 0; }
+      .stats .row span { color: var(--dim); }
+      .stats .row b { font-weight: 600; }
+
+      .scrub { position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%); width: min(420px, 44vw); }
+      .scrub label { display: block; text-align: center; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+      .scrub input { width: 100%; accent-color: #ffb870; }
+      .scrub .marks { display: flex; justify-content: space-between; font-size: 10px; color: var(--dim); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+      .help {
+        position: absolute; top: 22px; right: 22px; text-align: right;
+        font-size: 11.5px; line-height: 1.7; color: var(--dim);
+      }
+      .help kbd { font-family: inherit; background: rgba(255,255,255,0.1); border: 1px solid var(--edge); border-radius: 4px; padding: 0 5px; color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="hud">
+      <div class="brand">
+        <strong>SKI WORLD</strong>
+        <span>Day–night cycle · route demo</span>
+      </div>
+      <div class="help">
+        <kbd>←</kbd> <kbd>→</kbd> nudge an hour<br />
+        <kbd>[</kbd> <kbd>]</kbd> time scale · <b id="speed-readout">×1</b><br />
+        <kbd>P</kbd> pause<br />
+        drag orbit · scroll zoom
+      </div>
+      <div class="clock">
+        <div class="time" id="time">08:00</div>
+        <div class="phase" id="phase">Sunrise</div>
+        <div class="sun">Sun elevation <b id="elev">+18°</b></div>
+      </div>
+      <div class="scrub">
+        <label>Scrub the day</label>
+        <input id="scrub" type="range" min="0" max="24" step="0.01" value="8" />
+        <div class="marks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+      </div>
+      <div class="stats">
+        <div class="row"><span>Lift queue</span><b id="crowd">0 in line</b></div>
+        <div class="row"><span>Village lights</span><b id="lit">0 / 7 on</b></div>
+        <div class="row"><span>Floodlights</span><b id="flood">off</b></div>
+      </div>
+    </div>
+    <script type="module" src="./day-night-demo.js"></script>
+  </body>
+</html>
